@@ -1,0 +1,168 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>Wifey ❤️</title>
+
+<style>
+
+body{
+    margin:0;
+    overflow:hidden;
+    height:100vh;
+
+    display:flex;
+    flex-direction:column;
+    justify-content:center;
+    align-items:center;
+
+    background:pink;
+
+    font-family:Arial;
+}
+
+h1{
+    color:#ff0055;
+    font-size:40px;
+    text-align:center;
+    padding:20px;
+}
+
+.buttons{
+    display:flex;
+    gap:20px;
+    margin-top:20px;
+}
+
+button{
+    border:none;
+    border-radius:12px;
+    padding:15px 30px;
+    font-size:24px;
+    font-weight:bold;
+    cursor:pointer;
+}
+
+#yes{
+    background:#22c55e;
+    color:white;
+}
+
+#no{
+    background:#ff4d6d;
+    color:white;
+    position:absolute;
+}
+
+#love{
+    display:none;
+    font-size:40px;
+    color:#ff0055;
+    text-align:center;
+    padding:20px;
+}
+
+</style>
+</head>
+
+<body>
+
+<h1 id="title">
+Will You Be My Wifey? 💍❤️
+</h1>
+
+<div class="buttons">
+
+<button id="yes">
+Yes 💖
+</button>
+
+<button id="no">
+No 😢
+</button>
+
+</div>
+
+<div id="love">
+YAYYYYY ❤️🥹<br>
+I LOVE YOU SO MUCH 💕
+</div>
+
+<script>
+
+const noBtn =
+document.getElementById("no");
+
+const yesBtn =
+document.getElementById("yes");
+
+const love =
+document.getElementById("love");
+
+const title =
+document.getElementById("title");
+
+function moveButton(){
+
+    const maxX =
+    window.innerWidth - 120;
+
+    const maxY =
+    window.innerHeight - 60;
+
+    const x =
+    Math.random() * maxX;
+
+    const y =
+    Math.random() * maxY;
+
+    noBtn.style.left =
+    x + "px";
+
+    noBtn.style.top =
+    y + "px";
+}
+
+// Desktop
+noBtn.addEventListener(
+    "mouseover",
+    moveButton
+);
+
+// Mobile
+noBtn.addEventListener(
+    "touchstart",
+    function(e){
+
+        e.preventDefault();
+
+        moveButton();
+
+    },
+    { passive:false }
+);
+
+yesBtn.addEventListener(
+    "click",
+    function(){
+
+        title.style.display =
+        "none";
+
+        yesBtn.style.display =
+        "none";
+
+        noBtn.style.display =
+        "none";
+
+        love.style.display =
+        "block";
+    }
+);
+
+</script>
+
+</body>
+</html>
